@@ -1,6 +1,6 @@
 # Legacy compatibility container for the original Launchpad project.
-# Ruby 2.2.1 / Rails 4.2.10 are end-of-life. Use only for a temporary demo.
-FROM ruby:2.2.1
+# Ruby 2.2.10 / Rails 4.2.10 are end-of-life. Use only for a temporary demo.
+FROM ruby:2.2.10
 
 # The original Ruby image is based on Debian Jessie, which is archived.
 RUN printf '%s\n' \
