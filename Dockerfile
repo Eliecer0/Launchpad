@@ -27,8 +27,10 @@ RUN cd /tmp \
     && cd postgresql-10.23 \
     && ./configure --prefix=/usr/local/pgsql10 --with-openssl --without-readline --without-zlib \
     && make -C src/bin/pg_config install \
-    && make -C src/include install \
     && make -C src/interfaces/libpq install \
+    && mkdir -p /usr/local/pgsql10/include/libpq \
+    && cp src/include/postgres_ext.h src/include/pg_config.h src/include/pg_config_ext.h src/include/pg_config_os.h src/include/pg_config_manual.h /usr/local/pgsql10/include/ \
+    && cp src/include/libpq/libpq-fs.h /usr/local/pgsql10/include/libpq/ \
     && echo "/usr/local/pgsql10/lib" > /etc/ld.so.conf.d/postgresql10.conf \
     && ldconfig \
     && /usr/local/pgsql10/bin/pg_config --version \
